@@ -1,0 +1,43 @@
+{
+  "displayName": "CA05 Protect security info registration",
+  "state": "enabled",
+  "conditions": {
+    "applications": {
+      "includeApplications": [],
+      "excludeApplications": [],
+      "includeUserActions": [
+        "urn:user:registersecurityinfo"
+      ],
+      "includeAuthenticationContextClassReferences": [],
+      "applicationFilter": null
+    },
+    "users": {
+      "includeUsers": [],
+      "excludeUsers": [],
+      "includeGroups": [
+        "<PIM-Admins-Passkeys-group-id>"
+      ],
+      "excludeGroups": [
+        "<EmergencyAccess-group-id>"
+      ],
+      "includeRoles": [],
+      "excludeRoles": []
+    },
+    "userRiskLevels": [],
+    "signInRiskLevels": [],
+    "clientAppTypes": [
+      "all"
+    ],
+    "servicePrincipalRiskLevels": []
+  },
+  "grantControls": {
+    "operator": "OR",
+    "builtInControls": [],
+    "customAuthenticationFactors": [],
+    "termsOfUse": [],
+    "authenticationStrength": {
+      "id": "00000000-0000-0000-0000-000000000004",
+      "displayName": "Phishing-resistant MFA"
+    }
+  }
+}

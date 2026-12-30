@@ -1,0 +1,11 @@
+// Jeden wiersz na logowanie: kto, czym, jakie ryzyko i wynik każdej polityki CA.
+// EN: One row per sign-in: who, how, what risk, and the result of every CA policy.
+union
+ (SigninLogs | project Czas=CreatedDateTime, Typ="interactive", Uzytkownik=UserPrincipalName, Aplikacja=AppDisplayName, Kod=tostring(ResultType), Ryzyko=RiskLevelDuringSignIn, Klient=ClientAppUsed, CA=tostring(ConditionalAccessPolicies), AD=tostring(AuthenticationDetails)),
+ (AADNonInteractiveUserSignInLogs | project Czas=CreatedDateTime, Typ="non-interactive", Uzytkownik=UserPrincipalName, Aplikacja=AppDisplayName, Kod=tostring(ResultType), Ryzyko=RiskLevelDuringSignIn, Klient=ClientAppUsed, CA=tostring(ConditionalAccessPolicies), AD=tostring(AuthenticationDetails))
+| extend Metoda = tostring(extract_all(@'"authenticationMethod":\s*"([^"]+)"', AD))
+| extend CA = iff(isempty(CA) or CA == "[]", '[{"displayName":"brak","result":"-"}]', CA)
+| mv-expand p = parse_json(CA)
+| extend Wpis = strcat(substring(tostring(p.displayName),0,4), "=", tostring(p.result))
+| summarize Polityki = strcat_array(array_sort_asc(make_set(Wpis)), "; ") by Czas, Typ, Uzytkownik, Aplikacja, Kod, Metoda, Ryzyko, Klient
+| order by Czas asc

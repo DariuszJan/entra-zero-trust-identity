@@ -1,0 +1,7 @@
+// Alert 1 (Severity 0). Każde logowanie na konto awaryjne, także nieudane.
+// Okno 5 min, uruchamiany co 5 min, próg > 0. Filtr po Object ID: zmiana nazwy konta nie omija reguły.
+// EN: Alert 1 (Severity 0). Every sign-in to an emergency account, including failed ones.
+//     Window 5 min, every 5 min, threshold > 0. Filters by Object ID, so renaming the account does not bypass the rule.
+union isfuzzy=true SigninLogs, AADNonInteractiveUserSignInLogs
+| where UserId in ("<breakglass1-object-id>", "<ea02-object-id>")
+| project TimeGenerated, UserPrincipalName, AppDisplayName, ResultType, IPAddress, Type

@@ -1,0 +1,9 @@
+// Triage: kiedy logowanie nastąpiło, a kiedy dotarło do workspace.
+// Oś czasu incydentu budować z CreatedDateTime, nie z TimeGenerated.
+// EN: Triage: when the sign-in happened and when it reached the workspace.
+//     Build the timeline from CreatedDateTime, not from TimeGenerated.
+SigninLogs
+| where UserId in ("<breakglass1-object-id>", "<ea02-object-id>")
+| extend Dostarczono = ingestion_time()
+| project CreatedDateTime, TimeGenerated, Dostarczono, Opoznienie = Dostarczono - CreatedDateTime, UserPrincipalName, AppDisplayName, ResultType
+| order by CreatedDateTime asc

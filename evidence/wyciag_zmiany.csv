@@ -1,0 +1,27 @@
+﻿Nr,Data,Czas_PL,Operacja,Obiekt,Stan_po_zmianie,Wykonawca
+Z01,2026-12-29,13:47:16,Add conditional access policy,CA05 Protect security info registration,On,konto zewnętrzne (external)
+Z02,2026-12-29,15:02:23,Add conditional access policy,CA06 User risk remediation,Report-only,konto zewnętrzne (external)
+Z03,2026-12-29,15:18:42,Add member to role in PIM completed (permanent),Global Administrator dla global_admin,-,-
+Z04,2026-12-29,15:21:45,Update role setting in PIM,Global Administrator,-,-
+Z05,2026-12-29,15:23:09,Update conditional access policy,CA06 User risk remediation,Off,konto zewnętrzne (external)
+Z06,2026-12-29,15:23:20,Update conditional access policy,CA05 Protect security info registration,Off,konto zewnętrzne (external)
+Z07,2026-12-29,15:23:29,Update conditional access policy,CA04 Phishing-resistant MFA for GA activation,Off,konto zewnętrzne (external)
+Z08,2026-12-29,15:24:02,Update conditional access policy,CA03 Require MFA on sign-in risk,Off,konto zewnętrzne (external)
+Z09,2026-12-29,15:24:21,Update conditional access policy,CA02 Block legacy authentication,Off,konto zewnętrzne (external)
+Z10,2026-12-29,15:24:28,Update conditional access policy,CA01 Require MFA all users,Off,konto zewnętrzne (external)
+Z11,2026-12-29,15:24:42,Update security defaults,Security Defaults,On,konto zewnętrzne (external)
+Z12,2026-12-29,15:47:25,Update security defaults,Security Defaults,Off*,konto zewnętrzne (external)
+Z13,2026-12-29,15:48:08,Update conditional access policy,CA01 Require MFA all users,On*,konto zewnętrzne (external)
+Z14,2026-12-29,15:48:17,Update conditional access policy,CA05 Protect security info registration,On*,konto zewnętrzne (external)
+Z15,2026-12-29,16:06:32,Update conditional access policy,CA05 Protect security info registration,Off*,konto zewnętrzne (external)
+Z16,2026-12-29,16:06:41,Update conditional access policy,CA01 Require MFA all users,Off*,konto zewnętrzne (external)
+Z17,2026-12-29,16:06:51,Update security defaults,Security Defaults,On*,konto zewnętrzne (external)
+Z18,2026-12-29,16:41:50,Delete conditional access policy,CA01 Require MFA all users,-,konto zewnętrzne (external)
+Z19,2026-12-29,16:41:57,Delete conditional access policy,CA02 Block legacy authentication,-,konto zewnętrzne (external)
+Z20,2026-12-29,16:42:03,Delete conditional access policy,CA03 Require MFA on sign-in risk,-,konto zewnętrzne (external)
+Z21,2026-12-29,16:42:09,Delete conditional access policy,CA04 Phishing-resistant MFA for GA activation,-,konto zewnętrzne (external)
+Z22,2026-12-29,16:42:14,Delete conditional access policy,CA05 Protect security info registration,-,konto zewnętrzne (external)
+Z23,2026-12-29,16:42:21,Delete conditional access policy,CA06 User risk remediation,-,konto zewnętrzne (external)
+Z24,2026-12-29,16:42:55,Delete AuthenticationContextClassReference,PIM-GA-Strong,-,konto zewnętrzne (external)
+Z25,2026-12-29,16:46:08,Remove member from role in PIM completed (permanent),Global Administrator dla konta zewnętrznego (external account),-,global_admin
+*,,,"Eksport nie zawierał stanu; potwierdzają go wyniki logowań z tego czasu (L20, L21) / State not in the export; confirmed by sign-ins from that time",,,

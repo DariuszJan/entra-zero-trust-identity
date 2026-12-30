@@ -1,0 +1,13 @@
+// Alert 2 (Severity 1). Zmiana polityk CA, kontekstów, grup zabezpieczających lub kont awaryjnych.
+// Okno 15 min, co 5 min, próg > 0. Jedna zmiana może dać kilka powiadomień.
+// EN: Alert 2 (Severity 1). Change to CA policies, authentication contexts, protected groups or emergency accounts.
+//     Window 15 min, every 5 min, threshold > 0. One change can raise several notifications.
+AuditLogs
+| extend T = tostring(TargetResources)
+| where OperationName contains "conditional access policy"
+    or OperationName contains "AuthenticationContextClassReference"
+    or T contains "EmergencyAccess"
+    or T contains "PIM-Admins-Passkeys"
+    or T contains "<breakglass1-object-id>"
+    or T contains "<ea02-object-id>"
+| project TimeGenerated, OperationName, Actor = tostring(InitiatedBy.user.userPrincipalName), Result, T
